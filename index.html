@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light" data-wallpaper="workspace-art">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jeet Pitale — JeetOS (@sketchingcode · Full-Stack, AI &amp; AppSec)</title>
-  <meta name="description" content="Jeet Pitale (@sketchingcode) — M.Sc. IT @ DAU (AIR 59), Founder @ SecurArua, Full-Stack Developer & Cybersecurity Engineer.">
+  <meta name="description"
+    content="Jeet Pitale (@sketchingcode) — M.Sc. IT @ DAU (AIR 59), Founder @ SecurArua, Full-Stack Developer & Cybersecurity Engineer.">
   <meta name="theme-color" content="#E5E7E0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/posthog-os.css?v=15">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./styles/posthog-os.css?v=18">
 </head>
+
 <body>
   <div id="app-container">
     <!-- Desktop Background Canvas -->
@@ -20,9 +25,11 @@
     <header id="taskbar" role="banner">
       <div class="taskbar-left">
         <div class="menu-item-wrap">
-          <button class="os-logo-btn" id="os-menu-btn" type="button" aria-expanded="false" aria-controls="os-menu-dropdown" title="JeetOS System Menu">
+          <button class="os-logo-btn" id="os-menu-btn" type="button" aria-expanded="false"
+            aria-controls="os-menu-dropdown" title="JeetOS System Menu">
             <span class="os-logo-badge" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="4 17 10 11 4 5"></polyline>
                 <line x1="12" y1="19" x2="20" y2="19"></line>
               </svg>
@@ -30,13 +37,37 @@
             <span>JeetOS</span>
           </button>
           <div class="os-dropdown" id="os-menu-dropdown" role="menu">
-            <div class="dropdown-label">System · @sketchingcode</div>
+            <div class="dropdown-label">Apps &amp; Sections</div>
             <button class="dropdown-item" type="button" data-open-win="home">
-              <span>About JeetOS (Home)</span>
+              <span>Home</span>
               <span class="dropdown-kbd">1</span>
             </button>
+            <button class="dropdown-item" type="button" data-open-win="about">
+              <span>About</span>
+              <span class="dropdown-kbd">2</span>
+            </button>
+            <button class="dropdown-item" type="button" data-open-win="skills">
+              <span>Skills</span>
+              <span class="dropdown-kbd">3</span>
+            </button>
+            <button class="dropdown-item" type="button" data-open-win="projects">
+              <span>Projects (58)</span>
+              <span class="dropdown-kbd">4</span>
+            </button>
+            <button class="dropdown-item" type="button" data-open-win="experience">
+              <span>Experience &amp; Edu</span>
+              <span class="dropdown-kbd">5</span>
+            </button>
+            <button class="dropdown-item" type="button" data-open-win="certs">
+              <span>Achievements</span>
+              <span class="dropdown-kbd">6</span>
+            </button>
+            <button class="dropdown-item" type="button" data-open-win="contact">
+              <span>Contact</span>
+              <span class="dropdown-kbd">7</span>
+            </button>
             <button class="dropdown-item" type="button" data-open-win="terminal">
-              <span>Open Terminal</span>
+              <span>Terminal</span>
               <span class="dropdown-kbd">T</span>
             </button>
             <button class="dropdown-item" type="button" data-action="cmdk">
@@ -75,7 +106,8 @@
           <button class="menu-btn" type="button" data-open-win="contact">Contact</button>
 
           <div class="menu-item-wrap">
-            <button class="menu-btn" id="more-menu-btn" type="button" aria-expanded="false" aria-controls="more-menu-dropdown">
+            <button class="menu-btn" id="more-menu-btn" type="button" aria-expanded="false"
+              aria-controls="more-menu-dropdown">
               <span>More ▾</span>
             </button>
             <div class="os-dropdown" id="more-menu-dropdown" role="menu">
@@ -83,9 +115,12 @@
               <button class="dropdown-item" type="button" data-open-win="display">Display &amp; Wallpapers</button>
               <button class="dropdown-item" type="button" data-open-win="trash">Trash Bin (3 items)</button>
               <div class="dropdown-sep"></div>
-              <a class="dropdown-item" href="https://github.com/JeetPitale" target="_blank" rel="noopener noreferrer">GitHub (@JeetPitale) ↗</a>
-              <a class="dropdown-item" href="https://www.linkedin.com/in/jeet-pitale" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-              <a class="dropdown-item" href="https://www.instagram.com/sketchingcode/" target="_blank" rel="noopener noreferrer">Instagram (@sketchingcode) ↗</a>
+              <a class="dropdown-item" href="https://github.com/JeetPitale" target="_blank"
+                rel="noopener noreferrer">GitHub (@JeetPitale) ↗</a>
+              <a class="dropdown-item" href="https://www.linkedin.com/in/jeet-pitale" target="_blank"
+                rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="dropdown-item" href="https://www.instagram.com/sketchingcode/" target="_blank"
+                rel="noopener noreferrer">Instagram (@sketchingcode) ↗</a>
               <a class="dropdown-item" href="./marionette3d.html">3D Puppet Stage ↗</a>
             </div>
           </div>
@@ -98,12 +133,13 @@
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.3-4.3"></path>
           </svg>
-          <span>Search…</span>
+          <span class="search-btn-label">Search…</span>
           <span class="taskbar-kbd">⌘K</span>
         </button>
 
         <div class="menu-item-wrap">
-          <button class="taskbar-icon-btn" id="display-menu-btn" type="button" aria-expanded="false" aria-controls="display-dropdown" title="Wallpaper & Display Options">
+          <button class="taskbar-icon-btn" id="display-menu-btn" type="button" aria-expanded="false"
+            aria-controls="display-dropdown" title="Wallpaper & Display Options">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="2" y="3" width="20" height="14" rx="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -112,10 +148,13 @@
           </button>
           <div class="os-dropdown align-right" id="display-dropdown" role="menu">
             <div class="dropdown-label">Wallpaper</div>
-            <button class="dropdown-item" type="button" data-desktop-wallpaper="workspace-art">Sketching Hedgehog (Minimal)</button>
+            <button class="dropdown-item" type="button" data-desktop-wallpaper="workspace-art">Sketching Hedgehog
+              (Minimal)</button>
             <button class="dropdown-item" type="button" data-desktop-wallpaper="studio-grid">Studio Cream Grid</button>
-            <button class="dropdown-item" type="button" data-desktop-wallpaper="keyboard-garden">Sage Dot Matrix</button>
-            <button class="dropdown-item" type="button" data-desktop-wallpaper="startup-monopoly">Startup Checker</button>
+            <button class="dropdown-item" type="button" data-desktop-wallpaper="keyboard-garden">Sage Dot
+              Matrix</button>
+            <button class="dropdown-item" type="button" data-desktop-wallpaper="startup-monopoly">Startup
+              Checker</button>
             <div class="dropdown-sep"></div>
             <button class="dropdown-item" type="button" data-open-win="display">All Display Settings…</button>
             <button class="dropdown-item" type="button" data-action="screensaver">Start Screensaver</button>
@@ -150,7 +189,9 @@
 
     <!-- Bottom Desktop Copyright Bar -->
     <footer class="desktop-copyright" id="desktop-copyright">
-      <span>&copy; <span id="copyright-year">2026</span> <strong>Jeet Pitale</strong> (<a href="https://www.instagram.com/sketchingcode/" target="_blank" rel="noopener noreferrer">@sketchingcode</a>) · All rights reserved.</span>
+      <span>&copy; <span id="copyright-year">2026</span> <strong>Jeet Pitale</strong> (<a
+          href="https://www.instagram.com/sketchingcode/" target="_blank" rel="noopener noreferrer">@sketchingcode</a>)
+        · All rights reserved.</span>
     </footer>
   </div>
 
@@ -162,7 +203,8 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input class="cmdk-input" id="cmdk-input" type="text" placeholder="Jump to window, project, command, or social link…" autocomplete="off">
+        <input class="cmdk-input" id="cmdk-input" type="text"
+          placeholder="Jump to window, project, command, or social link…" autocomplete="off">
         <span class="taskbar-kbd">ESC</span>
       </div>
       <div class="cmdk-results" id="cmdk-results"></div>
@@ -178,6 +220,7 @@
     <div class="screensaver-hint">JeetOS Idle · Click or press any key to wake</div>
   </div>
 
-  <script type="module" src="./src/os-app.js?v=16"></script>
+  <script type="module" src="./src/os-app.js?v=18"></script></script>
 </body>
+
 </html>

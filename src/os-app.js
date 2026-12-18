@@ -479,6 +479,7 @@ function setupDesktopMarquee() {
   let dragStart = null;
 
   els.desktopStage.addEventListener('pointerdown', (e) => {
+    if (window.innerWidth <= 768) return;
     if (e.target !== els.desktopStage && e.target !== els.desktopStage.querySelector('.desktop-icons-layer')) {
       return;
     }
@@ -615,19 +616,19 @@ function computeInitialWindowBounds(id) {
   const meta = WINDOW_META[id] || WINDOW_META.home;
   const openCount = state.openWindows.size;
 
-  const maxAvailW = Math.max(320, stageRect.width - 24);
-  const maxAvailH = Math.max(280, stageRect.height - 20);
+  const maxAvailW = Math.max(300, stageRect.width - 24);
+  const maxAvailH = Math.max(250, stageRect.height - 42);
 
   const targetW = id === 'home'
     ? Math.min(1040, Math.round(stageRect.width * 0.78), maxAvailW)
     : Math.min(meta.w, maxAvailW);
   const targetH = id === 'home'
-    ? Math.min(680, Math.round(stageRect.height * 0.92), maxAvailH)
+    ? Math.min(680, Math.round(stageRect.height * 0.88), maxAvailH)
     : Math.min(meta.h, maxAvailH);
 
   const cascade = (openCount % 5) * 26;
   const x = Math.max(10, Math.min(stageRect.width - targetW - 10, Math.round((stageRect.width - targetW) / 2) + cascade));
-  const y = Math.max(8, Math.min(stageRect.height - targetH - 8, Math.round((stageRect.height - targetH) / 2) + (openCount === 0 ? 0 : cascade - 16)));
+  const y = Math.max(6, Math.min(stageRect.height - targetH - 34, Math.round((stageRect.height - targetH - 24) / 2) + (openCount === 0 ? 0 : cascade - 16)));
 
   return { x, y, w: targetW, h: targetH };
 }
@@ -2096,6 +2097,22 @@ function boot() {
     if (e.key === 'Escape' && els.cmdkBackdrop.classList.contains('open')) {
       closeCmdk();
     }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 768) return;
+    const stageRect = els.desktopStage.getBoundingClientRect();
+    state.openWindows.forEach((win) => {
+      if (win.maximized || win.minimized) return;
+      win.w = Math.min(win.w, Math.max(320, stageRect.width - 16));
+      win.h = Math.min(win.h, Math.max(260, stageRect.height - 16));
+      win.x = Math.max(8, Math.min(stageRect.width - win.w - 8, win.x));
+      win.y = Math.max(8, Math.min(stageRect.height - win.h - 8, win.y));
+      win.el.style.width = `${win.w}px`;
+      win.el.style.height = `${win.h}px`;
+      win.el.style.left = `${win.x}px`;
+      win.el.style.top = `${win.y}px`;
+    });
   });
 
   openWindow('home');
