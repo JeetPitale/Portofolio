@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Deep PostHog Graphite Night Gradient -->
+    <radialGradient id="nightGlow" cx="50%" cy="48%" r="68%">
+      <stop offset="0%" stop-color="#22242C"/>
+      <stop offset="60%" stop-color="#1A1B21"/>
+      <stop offset="100%" stop-color="#131418"/>
+    </radialGradient>
+
+    <!-- Crisp Subtle Night Dot Matrix -->
+    <pattern id="nightDots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1" fill="#525769" opacity="0.28"/>
+    </pattern>
+
+    <!-- Cozy Warm Amber Desk Lamp Halo -->
+    <radialGradient id="lampHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F54E00" stop-opacity="0.14"/>
+      <stop offset="48%" stop-color="#EB9D2A" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#1A1B21" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rich Obsidian-Graphite Canvas -->
+  <rect width="1920" height="1080" fill="url(#nightGlow)"/>
+  <rect width="1920" height="1080" fill="url(#nightDots)"/>
+
+  <!-- Warm Subtle Desk Glow Behind Mascot -->
+  <circle cx="960" cy="610" r="350" fill="url(#lampHalo)"/>
+
+  <!-- Quiet Minimal Horizon Line -->
+  <line x1="650" y1="736" x2="1270" y2="736" stroke="#3E424F" stroke-width="2" stroke-linecap="round"/>
+  <line x1="590" y1="736" x2="628" y2="736" stroke="#30333E" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1292" y1="736" x2="1330" y2="736" stroke="#30333E" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ground Soft Shadow -->
+  <ellipse cx="960" cy="738" rx="220" ry="12" fill="#090A0D" opacity="0.55"/>
+
+  <!-- ======================================================================
+       Cute Minimalist Bespectacled Hedgehog (Native Dark Palette)
+       ====================================================================== -->
+  <g transform="translate(815 538)">
+    <!-- Quills / Back Rounded Silhouette -->
+    <path d="M58 182 C44 134, 66 78, 122 56 C168 38, 224 58, 248 106 C264 136, 260 170, 244 196 L64 196 Z"
+          fill="#2D303A" stroke="#E5E1D8" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Gentle Quill Scallops -->
+    <path d="M74 114 C60 106, 62 88, 78 86 C74 68, 92 56, 108 66 C112 48, 134 44, 146 58 C160 44, 184 48, 188 66"
+          fill="none" stroke="#E5E1D8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Cozy Warm Cream Face & Belly -->
+    <path d="M90 196 C82 146, 110 92, 162 88 C212 84, 248 122, 248 166 C248 182, 238 196, 222 196 Z"
+          fill="#3A3D49" stroke="#E5E1D8" stroke-width="2.8" stroke-linejoin="round"/>
+
+    <!-- Cute Rounded Ears -->
+    <circle cx="132" cy="92" r="15" fill="#2D303A" stroke="#E5E1D8" stroke-width="2.6"/>
+    <circle cx="132" cy="92" r="7" fill="#FF8547" opacity="0.45"/>
+    <circle cx="206" cy="90" r="15" fill="#2D303A" stroke="#E5E1D8" stroke-width="2.6"/>
+    <circle cx="206" cy="90" r="7" fill="#FF8547" opacity="0.45"/>
+
+    <!-- Cute Round Glasses -->
+    <circle cx="152" cy="130" r="15" fill="#252730" stroke="#F4EFE6" stroke-width="2.6"/>
+    <circle cx="194" cy="130" r="15" fill="#252730" stroke="#F4EFE6" stroke-width="2.6"/>
+    <path d="M167 130 Q173 125 179 130" fill="none" stroke="#F4EFE6" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Bright Eyes inside Glasses -->
+    <circle cx="152" cy="131" r="3.6" fill="#F4EFE6"/>
+    <circle cx="194" cy="131" r="3.6" fill="#F4EFE6"/>
+
+    <!-- Soft Warm Cheeks -->
+    <ellipse cx="134" cy="145" rx="7" ry="4" fill="#FF7A45" opacity="0.35"/>
+    <ellipse cx="212" cy="145" rx="7" ry="4" fill="#FF7A45" opacity="0.35"/>
+
+    <!-- Tiny Nose & Smile -->
+    <ellipse cx="173" cy="140" rx="4.5" ry="3.2" fill="#F4EFE6"/>
+    <path d="M166 147 Q173 153 180 147" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Little Paws -->
+    <ellipse cx="144" cy="182" rx="11" ry="8" fill="#2D303A" stroke="#E5E1D8" stroke-width="2.5"/>
+    <ellipse cx="204" cy="182" rx="11" ry="8" fill="#2D303A" stroke="#E5E1D8" stroke-width="2.5"/>
+
+    <!-- Glowing Minimal Laptop ("</>") -->
+    <g transform="translate(120 176)">
+      <path d="M8 20 L18 -14 L92 -14 L102 20 Z" fill="#181920" stroke="#E5E1D8" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="0" y="18" width="110" height="8" rx="4" fill="#3E424F" stroke="#E5E1D8" stroke-width="2.2"/>
+      <text x="55" y="7" text-anchor="middle" font-family="'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#FF7A45">&lt;/&gt;</text>
+    </g>
+
+    <!-- Cute Tiny Sprout on Left -->
+    <g transform="translate(26 154)">
+      <path d="M12 42 L16 20 H38 L42 42 Z" fill="#2D303A" stroke="#E5E1D8" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M27 20 V6" fill="none" stroke="#E5E1D8" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M27 12 C16 2, 8 8, 16 18 C21 19, 25 16, 27 12 Z" fill="#4ADE80" opacity="0.88" stroke="#E5E1D8" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M27 9 C38 -1, 46 6, 38 15 C33 16, 29 13, 27 9 Z" fill="#25BC95" opacity="0.92" stroke="#E5E1D8" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Glowing Security Shield-Heart -->
+    <g transform="translate(258 46)">
+      <path d="M20 4 L36 11 V23 C36 33 28 41 20 44 C12 41 4 33 4 23 V11 Z"
+            fill="#F54E00" stroke="#F4EFE6" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M15 22 C15 19, 19.5 18.5, 20 21 C20.5 18.5, 25 19, 25 22 C25 25.5, 20 29, 20 29 C20 29, 15 25.5, 15 22 Z"
+            fill="#FDFDF8"/>
+    </g>
+
+    <!-- Soft Night Sparkles -->
+    <path d="M72 42 L74.5 34 L77 42 L85 44.5 L77 47 L74.5 55 L72 47 L64 44.5 Z" fill="#F7A501" opacity="0.92"/>
+    <circle cx="240" cy="40" r="3" fill="#F7A501" opacity="0.8"/>
+    <circle cx="52" cy="70" r="2.5" fill="#60A5FA" opacity="0.75"/>
+  </g>
+
+  <!-- Crisp Legible Night Caption -->
+  <text x="960" y="772" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="500" letter-spacing="0.06em" fill="#9CA3B5" opacity="0.92">
+    sketching code · building safe &amp; thoughtful software
+  </text>
+</svg>

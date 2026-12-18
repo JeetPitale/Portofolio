@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="champagne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeet Pitale | @sketchingcode (3D Puppet Stage)</title>
+  <meta name="description" content="Portfolio of Jeet Pitale (@sketchingcode) - interactive 3D puppet stage.">
+  <link rel="stylesheet" href="./styles/main.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="bg-backdrop" aria-hidden="true">
+    <div class="bg-photo"></div>
+    <div class="bg-color-wash"></div>
+    <div class="bg-frost-pane"></div>
+  </div>
+
+  <div id="stage-canvas" aria-hidden="true"></div>
+  <div class="atmosphere-glow" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <div class="preloader-sigil"></div>
+    <div class="preloader-label">Calibrating Puppet Rig · <span id="preloader-pct">0%</span></div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloader-fill"></div></div>
+  </div>
+
+  <header class="hud" aria-label="Primary controls and navigation">
+    <div class="hud-top">
+      <div class="brand-cluster">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="brand-name">&lt;JeetPitale/&gt;</span>
+        <span class="brand-role">M.Sc. IT @ DAU · AppSec &amp; Full-Stack</span>
+      </div>
+
+      <div class="hud-controls">
+        <button class="pill-btn" id="motion-toggle" type="button" title="Toggle reduced motion">
+          <span id="motion-label">Motion: Full</span>
+        </button>
+
+        <button class="pill-btn" id="mode-toggle" type="button" title="Switch between 3D Stage and 2D Accessible View">
+          <span id="mode-label">2D View</span>
+        </button>
+
+        <div class="index-wrap">
+          <button class="pill-btn" id="index-toggle" type="button" aria-expanded="false" aria-controls="index-menu">
+            <span>Index</span>
+            <span class="btn-label-hide-sm">▾</span>
+          </button>
+          <nav class="index-menu" id="index-menu" aria-label="Section index"></nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="hud-links">
+        <a href="https://github.com/JeetPitale" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/jeet-pitale" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://www.instagram.com/sketchingcode/" target="_blank" rel="noopener noreferrer">Instagram (@sketchingcode)</a>
+        <a href="mailto:jeetdipakpitale1107@gmail.com">Email</a>
+        <a href="./index.html">Home</a>
+      </div>
+      <div class="hud-hint">Hover to inspect · Click to pluck · Move cursor to steer</div>
+      <div>&copy; <span id="footer-year"></span> Jeet Pitale</div>
+    </div>
+  </header>
+
+  <div class="hover-tab" id="hover-tab" role="button" tabindex="-1" aria-hidden="true">
+    <div class="hover-tab-surface">
+      <div class="hover-tab-head">
+        <div class="hover-tab-cat" id="hover-tab-cat"></div>
+        <span class="hover-tab-dot" aria-hidden="true"></span>
+      </div>
+      <div class="hover-tab-mid">
+        <div class="hover-tab-title" id="hover-tab-title"></div>
+        <div class="hover-tab-desc" id="hover-tab-desc"></div>
+        <ul class="hover-tab-highlights" id="hover-tab-highlights"></ul>
+      </div>
+      <div class="hover-tab-cta" id="hover-tab-cta"></div>
+    </div>
+  </div>
+
+  <div class="panel-backdrop" id="panel-backdrop"></div>
+  <section class="detail-panel" id="detail-panel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="panel-eyebrow">
+    <div class="panel-header">
+      <span class="panel-eyebrow" id="panel-eyebrow"></span>
+      <button class="panel-close" id="panel-close" type="button">Release Card [ESC]</button>
+    </div>
+    <div class="panel-body" id="panel-body"></div>
+  </section>
+
+  <main class="fallback-stage" id="fallback-stage" aria-label="Accessible portfolio view">
+    <div class="fallback-header">
+      <h1>Jeet Pitale</h1>
+      <p>M.Sc. IT @ DAU | AIR 59 – DAIICT | Cybersecurity &amp; Application Security</p>
+      <p class="fallback-notice" id="fallback-notice"></p>
+      <div class="fallback-actions">
+        <button class="action-btn" id="return-3d-btn" type="button">← Return to 3D View</button>
+      </div>
+    </div>
+    <div class="fallback-cards" id="fallback-cards"></div>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

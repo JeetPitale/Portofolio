@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-wallpaper="workspace-art">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeet Pitale — JeetOS (@sketchingcode · Full-Stack, AI &amp; AppSec)</title>
+  <meta name="description" content="Jeet Pitale (@sketchingcode) — M.Sc. IT @ DAU (AIR 59), Founder @ SecurArua, Full-Stack Developer & Cybersecurity Engineer.">
+  <meta name="theme-color" content="#E5E7E0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/posthog-os.css?v=10">
+</head>
+<body>
+  <div id="app-container">
+    <!-- Desktop Background Canvas -->
+    <div class="desktop-wallpaper" aria-hidden="true"></div>
+
+    <!-- Top OS Taskbar -->
+    <header id="taskbar" role="banner">
+      <div class="taskbar-left">
+        <div class="menu-item-wrap">
+          <button class="os-logo-btn" id="os-menu-btn" type="button" aria-expanded="false" aria-controls="os-menu-dropdown" title="JeetOS System Menu">
+            <span class="os-logo-badge" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </span>
+            <span>JeetOS</span>
+          </button>
+          <div class="os-dropdown" id="os-menu-dropdown" role="menu">
+            <div class="dropdown-label">System · @sketchingcode</div>
+            <button class="dropdown-item" type="button" data-open-win="home">
+              <span>About JeetOS (Home)</span>
+              <span class="dropdown-kbd">1</span>
+            </button>
+            <button class="dropdown-item" type="button" data-open-win="terminal">
+              <span>Open Terminal</span>
+              <span class="dropdown-kbd">T</span>
+            </button>
+            <button class="dropdown-item" type="button" data-action="cmdk">
+              <span>Command Palette</span>
+              <span class="dropdown-kbd">⌘K</span>
+            </button>
+            <div class="dropdown-sep"></div>
+            <div class="dropdown-label">Workspace</div>
+            <button class="dropdown-item" type="button" data-action="tile-windows">
+              <span>Cascade Open Windows</span>
+              <span class="dropdown-kbd">W</span>
+            </button>
+            <button class="dropdown-item" type="button" data-action="minimize-all">
+              <span>Show Desktop</span>
+              <span class="dropdown-kbd">D</span>
+            </button>
+            <button class="dropdown-item" type="button" data-action="screensaver">
+              <span>Launch Screensaver</span>
+              <span class="dropdown-kbd">S</span>
+            </button>
+            <div class="dropdown-sep"></div>
+            <a class="dropdown-item" href="./marionette3d.html">
+              <span>Launch 3D Puppet Stage ↗</span>
+              <span class="dropdown-kbd">3D</span>
+            </a>
+          </div>
+        </div>
+
+        <nav class="menubar" aria-label="OS Navigation">
+          <button class="menu-btn is-active" type="button" data-open-win="home">Home</button>
+          <button class="menu-btn" type="button" data-open-win="about">About</button>
+          <button class="menu-btn" type="button" data-open-win="skills">Skills</button>
+          <button class="menu-btn" type="button" data-open-win="projects">Projects</button>
+          <button class="menu-btn" type="button" data-open-win="experience">Experience</button>
+          <button class="menu-btn" type="button" data-open-win="certs">Achievements</button>
+          <button class="menu-btn" type="button" data-open-win="contact">Contact</button>
+
+          <div class="menu-item-wrap">
+            <button class="menu-btn" id="more-menu-btn" type="button" aria-expanded="false" aria-controls="more-menu-dropdown">
+              <span>More ▾</span>
+            </button>
+            <div class="os-dropdown" id="more-menu-dropdown" role="menu">
+              <button class="dropdown-item" type="button" data-open-win="terminal">Interactive Terminal</button>
+              <button class="dropdown-item" type="button" data-open-win="display">Display &amp; Wallpapers</button>
+              <button class="dropdown-item" type="button" data-open-win="trash">Trash Bin (3 items)</button>
+              <div class="dropdown-sep"></div>
+              <a class="dropdown-item" href="https://github.com/JeetPitale" target="_blank" rel="noopener noreferrer">GitHub (@JeetPitale) ↗</a>
+              <a class="dropdown-item" href="https://www.linkedin.com/in/jeet-pitale" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="dropdown-item" href="https://www.instagram.com/sketchingcode/" target="_blank" rel="noopener noreferrer">Instagram (@sketchingcode) ↗</a>
+              <a class="dropdown-item" href="./marionette3d.html">3D Puppet Stage ↗</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="taskbar-right">
+        <button class="taskbar-search-btn" id="cmdk-trigger" type="button" title="Quick jump & search (Cmd/Ctrl + K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span>Search…</span>
+          <span class="taskbar-kbd">⌘K</span>
+        </button>
+
+        <div class="menu-item-wrap">
+          <button class="taskbar-icon-btn" id="display-menu-btn" type="button" aria-expanded="false" aria-controls="display-dropdown" title="Wallpaper & Display Options">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </button>
+          <div class="os-dropdown align-right" id="display-dropdown" role="menu">
+            <div class="dropdown-label">Wallpaper</div>
+            <button class="dropdown-item" type="button" data-desktop-wallpaper="workspace-art">Sketching Hedgehog (Minimal)</button>
+            <button class="dropdown-item" type="button" data-desktop-wallpaper="studio-grid">Studio Cream Grid</button>
+            <button class="dropdown-item" type="button" data-desktop-wallpaper="keyboard-garden">Sage Dot Matrix</button>
+            <button class="dropdown-item" type="button" data-desktop-wallpaper="startup-monopoly">Startup Checker</button>
+            <div class="dropdown-sep"></div>
+            <button class="dropdown-item" type="button" data-open-win="display">All Display Settings…</button>
+            <button class="dropdown-item" type="button" data-action="screensaver">Start Screensaver</button>
+          </div>
+        </div>
+
+        <button class="taskbar-icon-btn" id="theme-toggle-btn" type="button" title="Toggle Light / Dark Mode">
+          <span id="theme-icon" aria-hidden="true">☀</span>
+          <span id="theme-label">Light</span>
+        </button>
+
+        <div class="taskbar-clock" id="taskbar-clock" aria-live="off">--:--</div>
+      </div>
+    </header>
+
+    <!-- Main Desktop Workspace -->
+    <main class="desktop-stage" id="desktop-stage">
+      <div class="marquee-box" id="marquee-box" aria-hidden="true"></div>
+
+      <!-- Desktop File Icons -->
+      <div class="desktop-icons-layer" id="desktop-icons-layer">
+        <div class="icon-column left" id="icons-left"></div>
+        <div class="icon-column right" id="icons-right"></div>
+      </div>
+
+      <!-- Draggable Window Layer -->
+      <div class="windows-layer" id="windows-layer"></div>
+    </main>
+
+    <!-- Minimized Window Dock -->
+    <div class="minimized-dock" id="minimized-dock" aria-label="Minimized windows"></div>
+  </div>
+
+  <!-- Command Palette (⌘K) -->
+  <div class="cmdk-backdrop" id="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="cmdk-modal">
+      <div class="cmdk-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input class="cmdk-input" id="cmdk-input" type="text" placeholder="Jump to window, project, command, or social link…" autocomplete="off">
+        <span class="taskbar-kbd">ESC</span>
+      </div>
+      <div class="cmdk-results" id="cmdk-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Retro DVD-Bounce Screensaver -->
+  <div class="screensaver-overlay" id="screensaver-overlay" title="Click or press any key to wake">
+    <canvas id="screensaver-canvas"></canvas>
+    <div class="screensaver-hint">JeetOS Idle · Click or press any key to wake</div>
+  </div>
+
+  <script type="module" src="./src/os-app.js?v=12"></script>
+</body>
+</html>

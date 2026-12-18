@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Serene Warm Cream Paper Gradient -->
+    <radialGradient id="paperGlow" cx="50%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#F7F7F1"/>
+      <stop offset="65%" stop-color="#EEEFE9"/>
+      <stop offset="100%" stop-color="#E4E6DC"/>
+    </radialGradient>
+
+    <!-- Ultra-Subtle Stationery Dot Texture -->
+    <pattern id="fineDots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="16" cy="16" r="1" fill="#8C8F82" opacity="0.22"/>
+    </pattern>
+
+    <!-- Soft Warm Halo Behind Mascot -->
+    <radialGradient id="warmHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F5E7CE" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="#F5E7CE" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#F5E7CE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Clean Minimal Cream Canvas -->
+  <rect width="1920" height="1080" fill="url(#paperGlow)"/>
+  <rect width="1920" height="1080" fill="url(#fineDots)"/>
+
+  <!-- Whisper-Soft Warm Glow centered softly in open desktop space -->
+  <circle cx="960" cy="610" r="340" fill="url(#warmHalo)"/>
+
+  <!-- Quiet Minimal Horizon Line -->
+  <line x1="650" y1="736" x2="1270" y2="736" stroke="#BFC1B7" stroke-width="2" stroke-linecap="round"/>
+  <line x1="590" y1="736" x2="628" y2="736" stroke="#D2D3CC" stroke-width="2" stroke-linecap="round"/>
+  <line x1="1292" y1="736" x2="1330" y2="736" stroke="#D2D3CC" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Ground Soft Shadow -->
+  <ellipse cx="960" cy="738" rx="220" ry="12" fill="#23251D" opacity="0.06"/>
+
+  <!-- ======================================================================
+       Cute Minimalist Bespectacled Hedgehog (@sketchingcode · PostHog nod)
+       with Tiny Sprout (Growth) + Tiny Security Shield-Heart (SecurArua)
+       ====================================================================== -->
+  <g transform="translate(815 538)">
+    <!-- Little Quills / Back Rounded Silhouette -->
+    <path d="M58 182 C44 134, 66 78, 122 56 C168 38, 224 58, 248 106 C264 136, 260 170, 244 196 L64 196 Z"
+          fill="#E5DCCB" stroke="#2D2F27" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Gentle Quill Scallops -->
+    <path d="M74 114 C60 106, 62 88, 78 86 C74 68, 92 56, 108 66 C112 48, 134 44, 146 58 C160 44, 184 48, 188 66"
+          fill="none" stroke="#2D2F27" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Warm Cream Belly & Face -->
+    <path d="M90 196 C82 146, 110 92, 162 88 C212 84, 248 122, 248 166 C248 182, 238 196, 222 196 Z"
+          fill="#FDFDF8" stroke="#2D2F27" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Cute Rounded Ears -->
+    <circle cx="132" cy="92" r="15" fill="#F2E6D3" stroke="#2D2F27" stroke-width="2.8"/>
+    <circle cx="132" cy="92" r="7" fill="#F2B8A0" opacity="0.65"/>
+    <circle cx="206" cy="90" r="15" fill="#F2E6D3" stroke="#2D2F27" stroke-width="2.8"/>
+    <circle cx="206" cy="90" r="7" fill="#F2B8A0" opacity="0.65"/>
+
+    <!-- Cute Round Glasses (Jeet's Signature) -->
+    <circle cx="152" cy="130" r="15" fill="#FDFDF8" stroke="#2D2F27" stroke-width="2.6"/>
+    <circle cx="194" cy="130" r="15" fill="#FDFDF8" stroke="#2D2F27" stroke-width="2.6"/>
+    <path d="M167 130 Q173 125 179 130" fill="none" stroke="#2D2F27" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Happy Bright Eyes inside Glasses -->
+    <circle cx="152" cy="131" r="3.8" fill="#2D2F27"/>
+    <circle cx="153.5" cy="129.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="194" cy="131" r="3.8" fill="#2D2F27"/>
+    <circle cx="195.5" cy="129.5" r="1.2" fill="#FFFFFF"/>
+
+    <!-- Rosy Cheeks -->
+    <ellipse cx="134" cy="145" rx="7" ry="4" fill="#F54E00" opacity="0.22"/>
+    <ellipse cx="212" cy="145" rx="7" ry="4" fill="#F54E00" opacity="0.22"/>
+
+    <!-- Tiny Button Nose & Gentle Smile -->
+    <ellipse cx="173" cy="140" rx="4.5" ry="3.2" fill="#2D2F27"/>
+    <path d="M166 147 Q173 153 180 147" fill="none" stroke="#2D2F27" stroke-width="2.3" stroke-linecap="round"/>
+
+    <!-- Little Cozy Paws -->
+    <ellipse cx="144" cy="182" rx="11" ry="8" fill="#F2E6D3" stroke="#2D2F27" stroke-width="2.6"/>
+    <ellipse cx="204" cy="182" rx="11" ry="8" fill="#F2E6D3" stroke="#2D2F27" stroke-width="2.6"/>
+
+    <!-- Tiny Minimalist Sketchbook / Laptop in front ("</> ") -->
+    <g transform="translate(120 176)">
+      <path d="M8 20 L18 -14 L92 -14 L102 20 Z" fill="#FDFDF8" stroke="#2D2F27" stroke-width="2.6" stroke-linejoin="round"/>
+      <rect x="0" y="18" width="110" height="8" rx="4" fill="#D2D3CC" stroke="#2D2F27" stroke-width="2.4"/>
+      <text x="55" y="7" text-anchor="middle" font-family="'Source Code Pro', monospace" font-size="13" font-weight="700" fill="#F54E00">&lt;/&gt;</text>
+    </g>
+
+    <!-- Cute Tiny Sprout on Left (Growth & GreenGo) -->
+    <g transform="translate(26 154)">
+      <path d="M12 42 L16 20 H38 L42 42 Z" fill="#FDFDF8" stroke="#2D2F27" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M27 20 V6" fill="none" stroke="#2D2F27" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M27 12 C16 2, 8 8, 16 18 C21 19, 25 16, 27 12 Z" fill="#63B86B" stroke="#2D2F27" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M27 9 C38 -1, 46 6, 38 15 C33 16, 29 13, 27 9 Z" fill="#82CF85" stroke="#2D2F27" stroke-width="2.2" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Tiny Floating Security Shield-Heart & Sparkle (SecurArua · Craft with Care) -->
+    <g transform="translate(258 46)">
+      <path d="M20 4 L36 11 V23 C36 33 28 41 20 44 C12 41 4 33 4 23 V11 Z"
+            fill="#F54E00" opacity="0.92" stroke="#2D2F27" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M15 22 C15 19, 19.5 18.5, 20 21 C20.5 18.5, 25 19, 25 22 C25 25.5, 20 29, 20 29 C20 29, 15 25.5, 15 22 Z"
+            fill="#FDFDF8"/>
+    </g>
+
+    <!-- Delicate Minimal Sparkles -->
+    <path d="M72 42 L74.5 34 L77 42 L85 44.5 L77 47 L74.5 55 L72 47 L64 44.5 Z" fill="#EB9D2A" opacity="0.85"/>
+    <circle cx="240" cy="40" r="3" fill="#EB9D2A" opacity="0.7"/>
+    <circle cx="52" cy="70" r="2.5" fill="#2F80FA" opacity="0.55"/>
+  </g>
+
+  <!-- Subtle Handwritten-Style Whisper Caption -->
+  <text x="960" y="772" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="14" font-weight="500" letter-spacing="0.06em" fill="#73756B" opacity="0.88">
+    sketching code · building safe &amp; thoughtful software
+  </text>
+</svg>
