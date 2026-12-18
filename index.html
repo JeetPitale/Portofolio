@@ -9,9 +9,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/posthog-os.css?v=13">
+  <link rel="stylesheet" href="./styles/posthog-os.css?v=14">
 </head>
 <body>
+  <!-- BIOS POST Boot Preloader -->
+  <div class="bios-preloader" id="bios-preloader" role="status" aria-live="polite" aria-label="JeetOS BIOS Boot Sequence">
+    <div class="bios-frame">
+      <div class="bios-topbar">
+        <div class="bios-brand">
+          <span class="bios-chip">JEETOS BIOS v2.6</span>
+          <span>POST · @SKETCHINGCODE</span>
+        </div>
+        <span class="bios-energy">AIR 59 VERIFIED</span>
+      </div>
+
+      <div class="bios-specs">
+        <div><span>PROC :</span> DAU (DA-IICT) M.Sc. IT Core · AppSec &amp; Full-Stack</div>
+        <div><span>ROLE :</span> Founder @ SecurArua · M.Sc. IT Rep @ Synapse Committee</div>
+      </div>
+
+      <div class="bios-log" id="bios-log"></div>
+
+      <div class="bios-progress-wrap">
+        <div class="bios-progress-meta">
+          <span id="bios-stage-label">Initializing POST diagnostics…</span>
+          <span id="bios-pct">0%</span>
+        </div>
+        <div class="bios-progress-bar">
+          <div class="bios-progress-fill" id="bios-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="bios-footer-hint">Press any key or click anywhere to skip boot sequence · <button class="bios-skip-btn" id="bios-skip-btn" type="button">[ESC / SKIP]</button></div>
+    </div>
+  </div>
+
   <div id="app-container">
     <!-- Desktop Background Canvas -->
     <div class="desktop-wallpaper" aria-hidden="true"></div>
@@ -56,6 +88,10 @@
             <button class="dropdown-item" type="button" data-action="screensaver">
               <span>Launch Screensaver</span>
               <span class="dropdown-kbd">S</span>
+            </button>
+            <button class="dropdown-item" type="button" data-action="bios">
+              <span>Replay BIOS Boot</span>
+              <span class="dropdown-kbd">B</span>
             </button>
             <div class="dropdown-sep"></div>
             <a class="dropdown-item" href="./marionette3d.html">
@@ -178,6 +214,6 @@
     <div class="screensaver-hint">JeetOS Idle · Click or press any key to wake</div>
   </div>
 
-  <script type="module" src="./src/os-app.js?v=13"></script></script>
+  <script type="module" src="./src/os-app.js?v=14"></script></script>
 </body>
 </html>

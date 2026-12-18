@@ -1659,6 +1659,7 @@ function runTerminalCommand(raw) {
       { type: 'muted', text: '  open <app>       Open home|about|skills|projects|experience|certs|contact|trash' },
       { type: 'muted', text: '  theme <mode>     Switch light / dark' },
       { type: 'muted', text: '  screensaver      Start retro JeetOS screensaver' },
+      { type: 'muted', text: '  bios / reboot    Replay JeetOS BIOS boot sequence' },
       { type: 'muted', text: '  3d               Launch 3D Puppet Hand stage' },
       { type: 'muted', text: '  clear            Clear terminal output' },
     );
@@ -1697,6 +1698,11 @@ function runTerminalCommand(raw) {
   if (head === 'screensaver') {
     startScreensaver();
     state.terminalHistory.push({ type: 'success', text: 'Launching screensaver…' });
+    return;
+  }
+  if (head === 'bios' || head === 'reboot') {
+    runBiosSequence();
+    state.terminalHistory.push({ type: 'success', text: 'Rebooting JeetOS BIOS…' });
     return;
   }
   if (head === '3d') {
@@ -1998,6 +2004,7 @@ function handleActions(action) {
   closeAllDropdowns();
   if (action === 'cmdk') openCmdk();
   if (action === 'screensaver') startScreensaver();
+  if (action === 'bios') runBiosSequence();
   if (action === 'minimize-all') {
     [...state.openWindows.keys()].forEach((id) => minimizeWindow(id));
   }
@@ -2022,9 +2029,73 @@ function handleActions(action) {
 }
 
 /* ==========================================================================
+   BIOS / POST Boot Sequence
+   ========================================================================== */
+const BIOS_STEPS = [
+  { text: 'Checking DAU (DA-IICT) M.Sc. IT Kernel [AIR 59]', status: '[ OK ]', pct: 22, label: 'Verifying academic kernel…' },
+  { text: 'Mounting 58 GitHub Repositories & Vercel Demos',   status: '[ OK ]', pct: 46, label: 'Indexing Flagships & Archive…' },
+  { text: 'Loading SecurArua & Synapse Committee Profiles',   status: '[ OK ]', pct: 68, label: 'Initializing active operator roles…' },
+  { text: 'Calibrating PostHog OS Theme & SVG Wallpapers',  status: '[ OK ]', pct: 86, label: 'Applying display preferences…' },
+  { text: 'Starting JeetOS Window Manager & Ask Jeet AI',   status: '[READY]', pct: 100, label: 'Boot complete. Launching desktop…' },
+];
+
+let biosTimers = [];
+
+function dismissBiosPreloader() {
+  const el = document.getElementById('bios-preloader');
+  if (!el || el.classList.contains('is-hiding') || el.classList.contains('is-hidden')) return;
+  biosTimers.forEach((t) => clearTimeout(t));
+  biosTimers = [];
+  el.classList.add('is-hiding');
+  setTimeout(() => {
+    el.classList.add('is-hidden');
+  }, 360);
+}
+
+function runBiosSequence() {
+  const el = document.getElementById('bios-preloader');
+  const log = document.getElementById('bios-log');
+  const fill = document.getElementById('bios-progress-fill');
+  const pctEl = document.getElementById('bios-pct');
+  const lblEl = document.getElementById('bios-stage-label');
+  if (!el || !log || !fill || !pctEl || !lblEl) return;
+
+  biosTimers.forEach((t) => clearTimeout(t));
+  biosTimers = [];
+  log.innerHTML = '';
+  fill.style.width = '0%';
+  pctEl.textContent = '0%';
+  lblEl.textContent = 'Initializing POST diagnostics…';
+  el.classList.remove('is-hidden', 'is-hiding');
+
+  BIOS_STEPS.forEach((step, idx) => {
+    const t = setTimeout(() => {
+      const row = document.createElement('div');
+      row.className = 'bios-line';
+      row.innerHTML = `<span class="bios-line-text">&gt; ${esc(step.text)}</span><span class="bios-line-status">${esc(step.status)}</span>`;
+      log.appendChild(row);
+      fill.style.width = `${step.pct}%`;
+      pctEl.textContent = `${step.pct}%`;
+      lblEl.textContent = step.label;
+    }, 110 + idx * 230);
+    biosTimers.push(t);
+  });
+
+  const doneTimer = setTimeout(dismissBiosPreloader, 110 + BIOS_STEPS.length * 230 + 260);
+  biosTimers.push(doneTimer);
+}
+
+/* ==========================================================================
    Boot
    ========================================================================== */
 function boot() {
+  const biosEl = document.getElementById('bios-preloader');
+  biosEl?.addEventListener('click', dismissBiosPreloader);
+  document.getElementById('bios-skip-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dismissBiosPreloader();
+  });
+  runBiosSequence();
   const yrEl = document.getElementById('copyright-year');
   if (yrEl) yrEl.textContent = String(new Date().getFullYear());
   renderDesktopIcons();
@@ -2084,6 +2155,11 @@ function boot() {
   });
 
   window.addEventListener('keydown', (e) => {
+    const biosEl = document.getElementById('bios-preloader');
+    if (biosEl && !biosEl.classList.contains('is-hiding') && !biosEl.classList.contains('is-hidden')) {
+      dismissBiosPreloader();
+      return;
+    }
     if (els.screensaverOverlay.classList.contains('open')) {
       stopScreensaver();
       return;

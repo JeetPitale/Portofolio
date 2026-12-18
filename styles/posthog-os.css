@@ -1948,3 +1948,179 @@ html[data-theme="dark"] textarea::placeholder {
     display: none;
   }
 }
+
+/* ==========================================================================
+   BIOS / POST Preloader Curtain
+   ========================================================================== */
+.bios-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  background: #0D0E12;
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(245, 78, 0, 0.08), transparent 60%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  color: #E5E7E0;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 1;
+  transition: opacity 0.34s ease, visibility 0.34s ease;
+  cursor: pointer;
+}
+.bios-preloader.is-hiding {
+  opacity: 0;
+  pointer-events: none;
+}
+.bios-preloader.is-hidden {
+  display: none;
+}
+
+.bios-frame {
+  width: min(680px, 100%);
+  background: #14161C;
+  border: 2px solid #3E424F;
+  border-bottom-width: 4px;
+  border-radius: 8px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bios-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #323644;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.bios-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FAFAFA;
+}
+.bios-chip {
+  background: #F54E00;
+  color: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid #111111;
+}
+.bios-energy {
+  color: #EB9D2A;
+  font-size: 11.5px;
+  border: 1px solid rgba(235, 157, 42, 0.4);
+  background: rgba(235, 157, 42, 0.10);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.bios-specs {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #AEB3C2;
+}
+.bios-specs span {
+  color: #EB9D2A;
+  font-weight: 700;
+}
+
+.bios-log {
+  background: #0C0D11;
+  border: 1px solid #2A2D38;
+  border-radius: 6px;
+  padding: 12px 14px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.bios-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  animation: biosLineIn 0.14s ease-out;
+}
+.bios-line-text {
+  color: #E5E7E0;
+}
+.bios-line-status {
+  font-weight: 700;
+  color: #4ADE80;
+  flex-shrink: 0;
+}
+.bios-line-status.warn {
+  color: #EB9D2A;
+}
+@keyframes biosLineIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.bios-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.bios-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #AEB3C2;
+  font-weight: 600;
+}
+.bios-progress-bar {
+  height: 10px;
+  background: #0C0D11;
+  border: 1px solid #3E424F;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bios-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #F54E00, #EB9D2A, #4ADE80);
+  transition: width 0.2s ease-out;
+}
+
+.bios-footer-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  color: #7D8396;
+}
+.bios-skip-btn {
+  background: transparent;
+  border: 1px solid #3E424F;
+  color: #AEB3C2;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.bios-skip-btn:hover {
+  border-color: #F54E00;
+  color: #FFFFFF;
+}
