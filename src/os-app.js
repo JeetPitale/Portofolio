@@ -1119,6 +1119,17 @@ function buildHomeHtml() {
       .join('')}
           </div>
         </section>
+
+        <!-- In-Window Footer -->
+        <footer class="home-win-footer">
+          <span>&copy; ${new Date().getFullYear()} Jeet Pitale (@sketchingcode) · All rights reserved.</span>
+          <div class="home-win-footer-links">
+            <a href="${esc(SITE_META.links.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="${esc(SITE_META.links.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="${esc(SITE_META.links.instagram)}" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="${esc(SITE_META.links.email)}">Email</a>
+          </div>
+        </footer>
       </div>
     </div>
   `;
@@ -2014,6 +2025,8 @@ function handleActions(action) {
    Boot
    ========================================================================== */
 function boot() {
+  const yrEl = document.getElementById('copyright-year');
+  if (yrEl) yrEl.textContent = String(new Date().getFullYear());
   renderDesktopIcons();
   setupDesktopMarquee();
   updateClock();

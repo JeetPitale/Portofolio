@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles/posthog-os.css?v=10">
+  <link rel="stylesheet" href="./styles/posthog-os.css?v=13">
 </head>
 <body>
   <div id="app-container">
@@ -147,6 +147,11 @@
 
     <!-- Minimized Window Dock -->
     <div class="minimized-dock" id="minimized-dock" aria-label="Minimized windows"></div>
+
+    <!-- Bottom Desktop Copyright Bar -->
+    <footer class="desktop-copyright" id="desktop-copyright">
+      <span>&copy; <span id="copyright-year">2026</span> <strong>Jeet Pitale</strong> (<a href="https://www.instagram.com/sketchingcode/" target="_blank" rel="noopener noreferrer">@sketchingcode</a>) · All rights reserved.</span>
+    </footer>
   </div>
 
   <!-- Command Palette (⌘K) -->
@@ -173,6 +178,6 @@
     <div class="screensaver-hint">JeetOS Idle · Click or press any key to wake</div>
   </div>
 
-  <script type="module" src="./src/os-app.js?v=12"></script>
+  <script type="module" src="./src/os-app.js?v=13"></script></script>
 </body>
 </html>

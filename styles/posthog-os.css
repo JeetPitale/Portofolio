@@ -736,7 +736,7 @@ html[data-theme="dark"] .app-window.is-focused {
 /* Minimized Windows Dock Pill Bar */
 .minimized-dock {
   position: fixed;
-  bottom: 14px;
+  bottom: 42px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 55;
@@ -753,6 +753,55 @@ html[data-theme="dark"] .app-window.is-focused {
   border-bottom-width: 3px;
   border-radius: 8px;
   box-shadow: var(--window-shadow);
+}
+
+.desktop-copyright {
+  position: fixed;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 2px 10px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.desktop-copyright a {
+  pointer-events: auto;
+  color: var(--ph-orange);
+  font-weight: 600;
+}
+html[data-theme="dark"] .desktop-copyright a {
+  color: #FF8C52;
+}
+.desktop-copyright a:hover {
+  text-decoration: underline;
+}
+
+.home-win-footer {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.home-win-footer-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.home-win-footer-links a:hover {
+  color: var(--ph-orange);
+  text-decoration: underline;
 }
 .minimized-dock:empty {
   display: none;
