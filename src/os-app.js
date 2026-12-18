@@ -1,4 +1,4 @@
-import { SITE_META, CARDS_DATA } from './data.js?v=12';
+import { SITE_META, CARDS_DATA } from './data.js?v=16';
 
 const CARDS = Object.fromEntries(CARDS_DATA.map((c) => [c.id, c]));
 
@@ -1104,9 +1104,8 @@ function buildHomeHtml() {
             </div>
             <button class="mini-link-btn" type="button" data-open-win="certs">View All Honors →</button>
           </div>
-          <div class="bento-grid-4">
+          <div class="bento-grid-3">
             ${certs.certs
-      .slice(0, 4)
       .map(
         (c) => `
               <div class="ph-card">

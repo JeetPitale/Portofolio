@@ -100,6 +100,7 @@ export const CARDS_DATA = [
         'Aspiring Cybersecurity Professional — Ethical Hacking & Web Security',
         'Currently Pursuing M.Sc. IT at DA-IICT (AIR 59)',
         'M.Sc. IT Representative · Synapse Annual Festival Committee (DA-IICT)',
+        'University Rank 2 · Sardar Vallabhbhai Global University (BCA 8.61 CGPA & Merit Scholarship)',
         'Founder – GreenGo Crop Helper (AgriTech Innovation)',
         'Top 5 VCET Hackathon & 3rd Place Winner in Competitive Coding Challenges',
       ],
@@ -291,9 +292,14 @@ export const CARDS_DATA = [
           detail: 'Lok Jagruti University (Hackovate Finalist) & Sardar Vallabhbhai Global University (Spark Quest Organiser & Merit Scholarship Holder).',
         },
         {
-          code: "2024 · TOP 5 & RANK 2",
-          title: "Top 5 in VCET Hackathon '24 · University Rank 2",
-          detail: 'Top 5 national placement at VCET (Vasai, Mumbai) and Rank 2 academic standing at SVGU, Ahmedabad.',
+          code: "2024 · HACKATHON",
+          title: "Top 5 in VCET Hackathon '24",
+          detail: 'Top 5 national placement at Vidyavardhini’s College of Engineering & Technology (VCET), Vasai, Mumbai.',
+        },
+        {
+          code: 'UNIVERSITY RANK 2 · SVGU',
+          title: 'University Rank 2 · SVGU (8.61 CGPA)',
+          detail: 'Secured University Rank 2 academic standing in BCA (Grade 8.61) along with a Merit Scholarship at Sardar Vallabhbhai Global University, Ahmedabad.',
         },
       ],
       services: [
