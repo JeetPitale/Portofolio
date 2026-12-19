@@ -1563,20 +1563,25 @@ function buildContactHtml() {
       <div class="contact-grid">
         <form class="ph-card" id="contact-dispatch-form">
           <h3>Send Direct Message</h3>
+          <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
           <div class="form-field">
             <label for="c-name">Your Name</label>
-            <input id="c-name" type="text" required placeholder="e.g. Recruiter / Founder / Collaborator">
+            <input id="c-name" type="text" required maxlength="120" placeholder="e.g. Recruiter / Founder / Collaborator">
           </div>
           <div class="form-field">
             <label for="c-email">Email Address</label>
-            <input id="c-email" type="email" required placeholder="you@company.com">
+            <input id="c-email" type="email" required maxlength="180" placeholder="you@company.com">
+          </div>
+          <div class="form-field">
+            <label for="c-subject">Subject (Optional)</label>
+            <input id="c-subject" type="text" maxlength="120" placeholder="e.g. Full-Stack / AppSec Role or Project Inquiry">
           </div>
           <div class="form-field">
             <label for="c-msg">Message</label>
-            <textarea id="c-msg" rows="4" required placeholder="Project scope, full-stack / AppSec role, or hackathon invite…"></textarea>
+            <textarea id="c-msg" rows="4" required maxlength="4000" placeholder="Project scope, full-stack / AppSec role, or hackathon invite…"></textarea>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <button class="ph-btn-orange" type="submit">Dispatch Message →</button>
+            <button class="ph-btn-orange" id="contact-submit-btn" type="submit">Send Email →</button>
             <span id="contact-status" style="font-size:12.5px;font-weight:600;color:var(--ph-emerald);"></span>
           </div>
         </form>
@@ -1612,13 +1617,46 @@ function bindContactEvents(body) {
     copyText(SITE_META.links.emailLabel, 'Copied email');
   });
 
-  body.querySelector('#contact-dispatch-form')?.addEventListener('submit', (e) => {
+  body.querySelector('#contact-dispatch-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = body.querySelector('#c-name').value.trim();
+    const form = e.target;
+    const btn = body.querySelector('#contact-submit-btn');
     const status = body.querySelector('#contact-status');
-    status.textContent = `Message queued for Jeet Pitale, ${name}! ✓`;
-    showToast(`Dispatched message from ${name}`);
-    e.target.reset();
+    const name = body.querySelector('#c-name').value.trim();
+    const email = body.querySelector('#c-email').value.trim();
+    const subject = body.querySelector('#c-subject').value.trim();
+    const message = body.querySelector('#c-msg').value.trim();
+    const website = body.querySelector('#c-website').value.trim();
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.style.color = 'var(--text-secondary)';
+    status.textContent = 'Connecting to SMTP server…';
+
+    try {
+      const resp = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message, website }),
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.ok && data.ok) {
+        status.style.color = 'var(--ph-emerald)';
+        status.textContent = `Email sent to ${SITE_META.links.emailLabel} ✓`;
+        showToast(`Email sent from ${name} ✓`);
+        form.reset();
+      } else {
+        throw new Error(data.error || `HTTP ${resp.status}`);
+      }
+    } catch (err) {
+      status.style.color = 'var(--ph-orange)';
+      const mailtoHref = `mailto:${encodeURIComponent(SITE_META.links.emailLabel)}?subject=${encodeURIComponent(subject || `Portfolio message from ${name}`)}&body=${encodeURIComponent(`${message}\n\nFrom: ${name} (${email})`)}`;
+      status.innerHTML = `${esc(err.message)} · <a href="${esc(mailtoHref)}" style="text-decoration:underline;">Open Email App ↗</a>`;
+      showToast('SMTP unavailable — use Open Email App fallback');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send Email →';
+    }
   });
 }
 
